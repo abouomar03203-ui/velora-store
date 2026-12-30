@@ -1,1 +1,818 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>VELORA | Technology, Elevated.</title>
+<meta name="description" content="Discover premium smartphones, accessories and technology at VELORA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#090909;
+  --surface:#111111;
+  --surface2:#181818;
+  --silver:#c5c5c5;
+  --white:#f5f5f5;
+  --muted:#888;
+  --border:rgba(255,255,255,.1);
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:Inter,sans-serif;
+}
+button,input {font:inherit}
+button {cursor:pointer}
+a {color:inherit;text-decoration:none}
+.topbar {
+  text-align:center;
+  padding:10px;
+  font-size:11px;
+  letter-spacing:2px;
+  color:#ddd;
+  background:#171717;
+  border-bottom:1px solid var(--border);
+}
+header {
+  height:82px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 7%;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(9,9,9,.94);
+  backdrop-filter:blur(15px);
+}
+.logo {
+  font-family:"Playfair Display",serif;
+  font-size:30px;
+  letter-spacing:5px;
+  font-weight:700;
+}
+.logo span {color:#999}
+nav {display:flex;gap:32px}
+nav a {
+  color:#aaa;
+  font-size:12px;
+  letter-spacing:1px;
+  transition:.3s;
+}
+nav a:hover {color:white}
+.header-actions {display:flex;align-items:center;gap:20px}
+.icon-btn {
+  background:none;
+  border:0;
+  color:white;
+  font-size:19px;
+  position:relative;
+}
+.cart-count {
+  position:absolute;
+  top:-9px;
+  right:-10px;
+  background:#ddd;
+  color:#111;
+  border-radius:50%;
+  min-width:17px;
+  height:17px;
+  display:grid;
+  place-items:center;
+  font-size:10px;
+}
+.hero {
+  min-height:590px;
+  display:flex;
+  align-items:center;
+  padding:80px 9%;
+  position:relative;
+  overflow:hidden;
+  background:
+  linear-gradient(90deg,rgba(0,0,0,.98) 0%,rgba(0,0,0,.75) 48%,rgba(0,0,0,.1) 100%),
+  url("https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1800") center/cover;
+}
+.hero-content {max-width:580px;position:relative;z-index:2}
+.eyebrow {
+  color:#aaa;
+  letter-spacing:5px;
+  font-size:11px;
+  margin-bottom:25px;
+}
+.hero h1 {
+  font-family:"Playfair Display",serif;
+  font-size:clamp(48px,7vw,88px);
+  line-height:1.06;
+  font-weight:500;
+  margin-bottom:24px;
+}
+.hero h1 span {color:#aaa}
+.hero p {
+  color:#aaa;
+  line-height:1.9;
+  max-width:420px;
+  font-size:14px;
+  margin-bottom:35px;
+}
+.btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:#eee;
+  color:#111;
+  padding:16px 28px;
+  border:1px solid #eee;
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:700;
+  transition:.3s;
+}
+.btn:hover {background:transparent;color:white}
+.btn-outline {
+  background:transparent;
+  color:white;
+  border-color:#555;
+}
+.btn-outline:hover {background:white;color:#111}
+.section {padding:90px 7%}
+.section-heading {
+  text-align:center;
+  margin-bottom:45px;
+}
+.section-heading small {
+  color:#888;
+  letter-spacing:4px;
+  font-size:10px;
+}
+.section-heading h2 {
+  font-family:"Playfair Display",serif;
+  font-size:42px;
+  font-weight:500;
+  margin-top:13px;
+}
+.section-heading p {
+  color:#888;
+  font-size:13px;
+  margin-top:12px;
+}
+.categories {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.category {
+  height:250px;
+  position:relative;
+  overflow:hidden;
+  background:#151515;
+}
+.category img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:.55;
+  transition:.5s;
+}
+.category:hover img {transform:scale(1.07);opacity:.8}
+.category div {
+  position:absolute;
+  bottom:25px;
+  left:25px;
+}
+.category h3 {
+  font-family:"Playfair Display",serif;
+  font-size:27px;
+}
+.category span {
+  font-size:10px;
+  letter-spacing:2px;
+  color:#ccc;
+}
+.products-section {background:#0e0e0e}
+.toolbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:30px;
+  flex-wrap:wrap;
+}
+.filters {display:flex;gap:9px;flex-wrap:wrap}
+.filter {
+  background:transparent;
+  border:1px solid #333;
+  color:#aaa;
+  padding:10px 17px;
+  font-size:11px;
+}
+.filter.active,.filter:hover {
+  background:#eee;
+  color:#111;
+  border-color:#eee;
+}
+.search {
+  background:#171717;
+  border:1px solid #333;
+  color:white;
+  padding:12px 15px;
+  width:220px;
+  outline:none;
+}
+.product-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+.product {
+  background:#151515;
+  border:1px solid #222;
+  transition:.3s;
+  overflow:hidden;
+}
+.product:hover {
+  transform:translateY(-5px);
+  border-color:#666;
+}
+.product-image {
+  height:230px;
+  background:#1c1c1c;
+  position:relative;
+  overflow:hidden;
+}
+.product-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.5s;
+}
+.product:hover .product-image img {transform:scale(1.06)}
+.tag {
+  position:absolute;
+  top:13px;
+  left:13px;
+  background:#ddd;
+  color:#111;
+  font-size:9px;
+  padding:6px 10px;
+  letter-spacing:1px;
+}
+.product-info {padding:19px}
+.product-category {
+  color:#888;
+  font-size:9px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+.product h3 {font-size:15px;margin:10px 0}
+.product-bottom {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:17px;
+}
+.price {font-size:16px;font-weight:700}
+.add-btn {
+  background:#eee;
+  color:#111;
+  border:0;
+  padding:10px 13px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+.add-btn:hover {background:#aaa}
+.empty {
+  grid-column:1/-1;
+  text-align:center;
+  padding:40px;
+  color:#888;
+}
+.features {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:30px;
+  text-align:center;
+}
+.feature {padding:25px}
+.feature .symbol {font-size:28px;margin-bottom:20px}
+.feature h3 {font-size:14px;margin-bottom:12px}
+.feature p {font-size:12px;color:#888;line-height:1.8}
+.banner {
+  margin:0 7% 90px;
+  padding:70px 30px;
+  text-align:center;
+  background:linear-gradient(120deg,#222,#101010,#242424);
+  border:1px solid #333;
+}
+.banner h2 {
+  font-family:"Playfair Display",serif;
+  font-size:40px;
+  margin-bottom:15px;
+}
+.banner p {color:#aaa;font-size:13px;margin-bottom:25px}
+footer {
+  padding:55px 7% 25px;
+  background:#050505;
+  border-top:1px solid #222;
+}
+.footer-top {
+  display:flex;
+  justify-content:space-between;
+  gap:30px;
+  flex-wrap:wrap;
+  padding-bottom:40px;
+}
+.footer-description {max-width:300px;color:#888;font-size:12px;line-height:1.9;margin-top:15px}
+.footer-links h4 {font-size:11px;letter-spacing:2px;margin-bottom:18px}
+.footer-links a {
+  display:block;
+  color:#888;
+  font-size:12px;
+  margin:12px 0;
+}
+.footer-links a:hover {color:white}
+.copyright {
+  border-top:1px solid #222;
+  padding-top:22px;
+  color:#666;
+  font-size:10px;
+  text-align:center;
+}
+.overlay {
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.7);
+  z-index:40;
+  display:none;
+}
+.overlay.show {display:block}
+.cart-panel {
+  position:fixed;
+  top:0;
+  right:-440px;
+  width:min(420px,100%);
+  height:100%;
+  background:#111;
+  z-index:50;
+  padding:25px;
+  transition:.35s;
+  display:flex;
+  flex-direction:column;
+}
+.cart-panel.open {right:0}
+.cart-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-bottom:22px;
+  border-bottom:1px solid #333;
+}
+.cart-header h2 {font-family:"Playfair Display",serif;font-size:25px}
+.close-btn {background:none;border:0;color:white;font-size:25px}
+.cart-items {overflow:auto;flex:1;padding:20px 0}
+.cart-item {
+  display:flex;
+  gap:14px;
+  padding:13px 0;
+  border-bottom:1px solid #292929;
+}
+.cart-item img {width:75px;height:75px;object-fit:cover}
+.cart-item h4 {font-size:12px;margin:5px 0}
+.cart-item p {font-size:12px;color:#aaa}
+.cart-item button {background:none;border:0;color:#aaa;font-size:11px;margin-top:8px}
+.cart-total {
+  border-top:1px solid #333;
+  padding-top:20px;
+}
+.total-row {
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:20px;
+  font-size:15px;
+}
+.checkout {width:100%;border:0;background:#eee;color:#111;padding:16px;font-weight:700;letter-spacing:2px}
+.cart-empty {text-align:center;color:#888;margin-top:60px;font-size:13px}
+@media(max-width:900px) {
+  .product-grid {grid-template-columns:repeat(2,1fr)}
+  header {padding:0 5%}
+  nav {gap:15px}
+}
+@media(max-width:600px) {
+  header {height:70px}
+  .logo {font-size:23px}
+  nav {display:none}
+  .hero {min-height:520px;padding:60px 7%}
+  .hero h1 {font-size:53px}
+  .section {padding:65px 5%}
+  .section-heading h2 {font-size:34px}
+  .categories {grid-template-columns:1fr}
+  .category {height:210px}
+  .product-grid {gap:10px}
+  .product-image {height:170px}
+  .product-info {padding:12px}
+  .product h3 {font-size:12px}
+  .price {font-size:14px}
+  .add-btn {padding:9px 8px;font-size:9px}
+  .features {grid-template-columns:1fr}
+  .banner {margin:0 5% 60px;padding:50px 15px}
+  .banner h2 {font-size:32px}
+  .search {width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">WELCOME TO VELORA — TECHNOLOGY, ELEVATED.</div>
+
+<header>
+  <a href="#" class="logo">VELORA<span>.</span></a>
+
+  <nav>
+    <a href="#">HOME</a>
+    <a href="#categories">CATEGORIES</a>
+    <a href="#products">SHOP</a>
+    <a href="#about">ABOUT</a>
+  </nav>
+
+  <div class="header-actions">
+    <button class="icon-btn" onclick="openCart()" aria-label="Shopping cart">
+      ♧ <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">THE ART OF TECHNOLOGY</div>
+    <h1>Discover<br>Something <span>Better.</span></h1>
+    <p>
+      Explore a world of premium technology.
+      Carefully selected devices, accessories
+      and innovations designed for your lifestyle.
+    </p>
+    <a href="#products" class="btn">EXPLORE COLLECTION</a>
+  </div>
+</section>
+
+<section class="section" id="categories">
+  <div class="section-heading">
+    <small>CURATED FOR YOU</small>
+    <h2>Explore Collections</h2>
+    <p>Technology for every part of your life.</p>
+  </div>
+
+  <div class="categories">
+    <a href="#products" class="category" onclick="setFilter('Phones')">
+      <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=800" alt="Smartphones">
+      <div><span>01 / COLLECTION</span><h3>Smartphones</h3></div>
+    </a>
+
+    <a href="#products" class="category" onclick="setFilter('Accessories')">
+      <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800" alt="Accessories">
+      <div><span>02 / COLLECTION</span><h3>Accessories</h3></div>
+    </a>
+
+    <a href="#products" class="category" onclick="setFilter('Services')">
+      <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800" alt="Technology services">
+      <div><span>03 / COLLECTION</span><h3>Services</h3></div>
+    </a>
+  </div>
+</section>
+
+<section class="section products-section" id="products">
+  <div class="section-heading">
+    <small>THE VELORA SELECTION</small>
+    <h2>Featured Products</h2>
+    <p>Discover our latest collection.</p>
+  </div>
+
+  <div class="toolbar">
+    <div class="filters">
+      <button class="filter active" onclick="setFilter('All',this)">ALL</button>
+      <button class="filter" onclick="setFilter('Phones',this)">PHONES</button>
+      <button class="filter" onclick="setFilter('Accessories',this)">ACCESSORIES</button>
+      <button class="filter" onclick="setFilter('Services',this)">SERVICES</button>
+    </div>
+    <input class="search" id="search" placeholder="Search products..." oninput="renderProducts()">
+  </div>
+
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<section class="section" id="about">
+  <div class="section-heading">
+    <small>THE VELORA EXPERIENCE</small>
+    <h2>More Than Technology</h2>
+    <p>A better shopping experience, built around you.</p>
+  </div>
+
+  <div class="features">
+    <div class="feature">
+      <div class="symbol">✧</div>
+      <h3>Carefully Selected</h3>
+      <p>Discover a curated selection of technology and accessories.</p>
+    </div>
+    <div class="feature">
+      <div class="symbol">◇</div>
+      <h3>Customer First</h3>
+      <p>Your experience matters. We make shopping simple and convenient.</p>
+    </div>
+    <div class="feature">
+      <div class="symbol">↗</div>
+      <h3>Easy Ordering</h3>
+      <p>Choose your products and send your order directly through WhatsApp.</p>
+    </div>
+  </div>
+</section>
+
+<div class="banner">
+  <h2>Technology, Elevated.</h2>
+  <p>Discover your next favorite device at VELORA.</p>
+  <a href="#products" class="btn btn-outline">SHOP NOW</a>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <a href="#" class="logo">VELORA<span>.</span></a>
+      <p class="footer-description">
+        A modern destination for premium technology,
+        smartphones and accessories.
+        Technology, elevated.
+      </p>
+    </div>
+
+    <div class="footer-links">
+      <h4>EXPLORE</h4>
+      <a href="#">Home</a>
+      <a href="#categories">Collections</a>
+      <a href="#products">Shop</a>
+    </div>
+
+    <div class="footer-links">
+      <h4>INFORMATION</h4>
+      <a href="#about">About Us</a>
+      <a href="#products">Our Products</a>
+    </div>
+  </div>
+
+  <div class="copyright">
+    © 2026 VELORA. ALL RIGHTS RESERVED.
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<aside class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h2>Your Shopping Bag</h2>
+    <button class="close-btn" onclick="closeCart()">×</button>
+  </div>
+
+  <div class="cart-items" id="cartItems"></div>
+
+  <div class="cart-total">
+    <div class="total-row">
+      <span>Subtotal</span>
+      <strong id="cartTotal">$0.00</strong>
+    </div>
+    <button class="checkout" onclick="checkout()">ORDER VIA WHATSAPP</button>
+  </div>
+</aside>
+
+<script>
+const WHATSAPP_NUMBER = "961XXXXXXXX";
+
+// Demo products. Replace these with your real products later.
+const products = [
+  {
+    id:1,
+    name:"iPhone 16 Pro",
+    category:"Phones",
+    price:950,
+    image:"https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=700",
+    tag:"FEATURED"
+  },
+  {
+    id:2,
+    name:"Samsung Galaxy S25",
+    category:"Phones",
+    price:850,
+    image:"https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=700",
+    tag:"POPULAR"
+  },
+  {
+    id:3,
+    name:"Premium Headphones",
+    category:"Accessories",
+    price:75,
+    image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700",
+    tag:"POPULAR"
+  },
+  {
+    id:4,
+    name:"Wireless Earbuds",
+    category:"Accessories",
+    price:45,
+    image:"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=700",
+    tag:"NEW"
+  },
+  {
+    id:5,
+    name:"Smart Watch",
+    category:"Accessories",
+    price:65,
+    image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700",
+    tag:"NEW"
+  },
+  {
+    id:6,
+    name:"Fast Charging Adapter",
+    category:"Accessories",
+    price:20,
+    image:"https://images.unsplash.com/photo-1583394838336-acd977736f90?w=700",
+    tag:""
+  },
+  {
+    id:7,
+    name:"Phone Setup Service",
+    category:"Services",
+    price:10,
+    image:"https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700",
+    tag:"SERVICE"
+  },
+  {
+    id:8,
+    name:"Power Bank",
+    category:"Accessories",
+    price:30,
+    image:"https://images.unsplash.com/photo-1609592424847-3b8e1f4e5e5e?w=700",
+    tag:""
+  }
+];
+
+let activeFilter = "All";
+let cart = JSON.parse(localStorage.getItem("velora_cart") || "[]");
+
+function renderProducts() {
+  const grid = document.getElementById("productGrid");
+  const search = document.getElementById("search").value.toLowerCase();
+
+  const filtered = products.filter(product => {
+    const matchesCategory =
+      activeFilter === "All" || product.category === activeFilter;
+    const matchesSearch =
+      product.name.toLowerCase().includes(search);
+    return matchesCategory && matchesSearch;
+  });
+
+  grid.innerHTML = filtered.length
+    ? filtered.map(product => `
+      <article class="product">
+        <div class="product-image">
+          <img src="${product.image}" alt="${product.name}" loading="lazy">
+          ${product.tag ? `<span class="tag">${product.tag}</span>` : ""}
+        </div>
+        <div class="product-info">
+          <div class="product-category">${product.category}</div>
+          <h3>${product.name}</h3>
+          <div class="product-bottom">
+            <span class="price">$${product.price.toFixed(2)}</span>
+            <button class="add-btn" onclick="addToCart(${product.id})">
+              ADD +
+            </button>
+          </div>
+        </div>
+      </article>
+    `).join("")
+    : `<div class="empty">No products found.</div>`;
+}
+
+function setFilter(category, button) {
+  activeFilter = category;
+
+  document.querySelectorAll(".filter").forEach(item =>
+    item.classList.toggle(
+      "active",
+      item.textContent.trim().toLowerCase() === category.toLowerCase()
+    )
+  );
+
+  renderProducts();
+}
+
+function saveCart() {
+  localStorage.setItem("velora_cart", JSON.stringify(cart));
+  updateCart();
+}
+
+function addToCart(id) {
+  const existing = cart.find(item => item.id === id);
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({id, quantity:1});
+  }
+
+  saveCart();
+  openCart();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(item => item.id !== id);
+  saveCart();
+}
+
+function updateCart() {
+  const count = cart.reduce((sum,item) => sum + item.quantity,0);
+  document.getElementById("cartCount").textContent = count;
+
+  const container = document.getElementById("cartItems");
+
+  if (!cart.length) {
+    container.innerHTML = '<div class="cart-empty">Your shopping bag is empty.</div>';
+  } else {
+    container.innerHTML = cart.map(item => {
+      const product = products.find(p => p.id === item.id);
+      if (!product) return "";
+
+      return `
+        <div class="cart-item">
+          <img src="${product.image}" alt="${product.name}">
+          <div>
+            <h4>${product.name}</h4>
+            <p>$${product.price.toFixed(2)} × ${item.quantity}</p>
+            <button onclick="removeFromCart(${item.id})">REMOVE</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  const total = cart.reduce((sum,item) => {
+    const product = products.find(p => p.id === item.id);
+    return sum + (product ? product.price * item.quantity : 0);
+  },0);
+
+  document.getElementById("cartTotal").textContent = "$" + total.toFixed(2);
+}
+
+function openCart() {
+  document.getElementById("cartPanel").classList.add("open");
+  document.getElementById("overlay").classList.add("show");
+}
+
+function closeCart() {
+  document.getElementById("cartPanel").classList.remove("open");
+  document.getElementById("overlay").classList.remove("show");
+}
+
+function checkout() {
+  if (!cart.length) {
+    alert("Your shopping bag is empty.");
+    return;
+  }
+
+  if (!/^\d{10,15}$/.test(WHATSAPP_NUMBER)) {
+    alert("WhatsApp number is not configured yet. We will set it up together.");
+    return;
+  }
+
+  let message = "Hello VELORA! I would like to place an order:\n\n";
+  let total = 0;
+
+  cart.forEach(item => {
+    const product = products.find(p => p.id === item.id);
+    if (!product) return;
+
+    const subtotal = product.price * item.quantity;
+    total += subtotal;
+
+    message += `${product.name} × ${item.quantity} — $${subtotal.toFixed(2)}\n`;
+  });
+
+  message += `\nTotal: $${total.toFixed(2)}\n\nPlease confirm my order.`;
+
+  window.open(
+    "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message),
+    "_blank"
+  );
+}
+
+renderProducts();
+updateCart();
+</script>
+
+</body>
+</html>
+
