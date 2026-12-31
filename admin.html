@@ -6,644 +6,539 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
 <title>VELORA | Admin Dashboard</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box}
 body{
-  margin:0;background:#080808;color:#eee;
-  font-family:Arial,sans-serif;padding:24px
+ margin:0;
+ background:#080808;
+ color:#eee;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
 }
-.container{max-width:1150px;margin:auto}
-h1{letter-spacing:5px;color:#ddd}
-h2{font-size:19px;color:#ddd}
-.subtitle{color:#888;margin-bottom:30px}
+:root{
+ --gold:#d6ad62;
+ --green:#39ff88;
+ --panel:#141414;
+ --border:rgba(214,173,98,.22);
+}
+header{
+ padding:22px;
+ border-bottom:1px solid var(--border);
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.logo{
+ font-size:25px;
+ letter-spacing:5px;
+ color:var(--gold);
+ font-weight:bold;
+}
+h2{color:var(--gold);font-size:20px}
+.container{max-width:1100px;margin:auto;padding:22px}
 .panel{
-  background:#111;border:1px solid #292929;
-  border-radius:14px;padding:22px;margin-bottom:22px
+ background:linear-gradient(145deg,#191919,#0d0d0d);
+ border:1px solid var(--border);
+ border-radius:18px;
+ padding:22px;
+ margin-bottom:22px;
+ box-shadow:0 10px 40px #0008;
 }
 input,textarea,select{
-  width:100%;padding:13px;margin:7px 0 15px;
-  background:#080808;color:#eee;
-  border:1px solid #333;border-radius:8px;
-  font-size:14px
+ width:100%;
+ background:#090909;
+ border:1px solid #333;
+ border-radius:10px;
+ padding:13px;
+ color:white;
+ margin:7px 0 15px;
+ outline:none;
+ font-size:15px;
 }
-input[type="checkbox"]{width:auto}
-input[type="file"]{border:1px dashed #555}
+input:focus,textarea:focus,select:focus{
+ border-color:var(--gold);
+}
 label{font-size:13px;color:#aaa}
 button{
-  padding:12px 18px;background:#ddd;color:#111;
-  border:0;border-radius:8px;cursor:pointer;
-  font-weight:bold;margin:5px 4px 5px 0
+ border:0;
+ border-radius:10px;
+ padding:12px 18px;
+ background:var(--gold);
+ color:#080808;
+ font-weight:bold;
+ cursor:pointer;
+ margin:5px 3px 5px 0;
 }
-button.secondary{background:#292929;color:#eee}
-button.danger{background:#672929;color:white}
-button:disabled{opacity:.5;cursor:not-allowed}
-.grid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:15px
+button:hover{filter:brightness(1.15)}
+.secondary{
+ background:#252525;
+ color:#fff;
+ border:1px solid #444;
 }
-.hidden{display:none}
-.muted{color:#888;font-size:13px}
-.message{color:#c7c7c7;margin-top:12px;min-height:18px}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{padding:12px;border-bottom:1px solid #292929;text-align:left;font-size:13px}
-th{color:#aaa}
-.table-wrap{overflow-x:auto}
-.product-img{
-  width:55px;height:55px;object-fit:cover;
-  border-radius:7px;background:#222
+.danger{background:#b83232;color:white}
+.green{color:var(--green)}
+.hidden{display:none!important}
+#preview{
+ width:150px;
+ height:150px;
+ object-fit:cover;
+ border-radius:14px;
+ border:1px solid var(--gold);
+ margin:10px 0;
+ display:none;
 }
-#imagePreview{
-  display:none;max-width:190px;max-height:190px;
-  object-fit:contain;border-radius:10px;margin:10px 0
+.products{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+ gap:15px;
 }
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.order-items{margin-top:12px;line-height:1.8}
-@media(max-width:650px){
-  body{padding:12px}
-  .grid{grid-template-columns:1fr}
-  .panel{padding:15px}
+.product{
+ background:#101010;
+ border:1px solid var(--border);
+ border-radius:15px;
+ overflow:hidden;
+}
+.product img{
+ width:100%;
+ height:180px;
+ object-fit:cover;
+ background:#222;
+}
+.product-info{padding:14px}
+.product h3{margin:5px 0;color:var(--gold)}
+.price{color:var(--green);font-size:20px;font-weight:bold}
+.status{font-size:12px;color:var(--green)}
+#message{margin:12px 0;color:var(--green)}
+#login{max-width:420px;margin:70px auto;padding:20px}
+#dashboard{display:none}
+.top-actions{display:flex;gap:8px;align-items:center}
+@media(max-width:600px){
+ header{padding:16px}
+ .container{padding:12px}
+ .panel{padding:15px}
+ .logo{font-size:20px}
 }
 </style>
 </head>
 
 <body>
+
+<header>
+ <div class="logo">VELORA</div>
+ <div class="top-actions">
+  <span class="green">ADMIN</span>
+  <button class="secondary hidden" id="logoutBtn">Logout</button>
+ </div>
+</header>
+
+<!-- LOGIN -->
+<section id="login" class="panel">
+ <h2>Welcome Back</h2>
+ <p style="color:#888">VELORA Administration</p>
+
+ <label>Email</label>
+ <input id="email" type="email"
+ placeholder="Admin email" autocomplete="username">
+
+ <label>Password</label>
+ <input id="password" type="password"
+ placeholder="Password" autocomplete="current-password">
+
+ <button id="loginBtn" style="width:100%">LOGIN</button>
+ <div id="loginMessage"></div>
+</section>
+
+<!-- DASHBOARD -->
+<main id="dashboard">
 <div class="container">
 
-  <div class="topbar">
-    <div>
-      <h1>VELORA</h1>
-      <div class="subtitle">ADMINISTRATION PANEL</div>
-    </div>
-    <button id="logoutBtn" class="secondary hidden">Logout</button>
-  </div>
+ <div class="panel">
+  <h2>Product Management</h2>
 
-  <section class="panel" id="loginPanel">
-    <h2>Admin Login</h2>
-    <form id="loginForm">
-      <label>Email</label>
-      <input id="email" type="email" required placeholder="Admin email">
+  <input type="hidden" id="productId">
 
-      <label>Password</label>
-      <input id="password" type="password" required placeholder="Password">
+  <label>Product Name</label>
+  <input id="name" placeholder="Product name">
 
-      <button type="submit" id="loginBtn">Sign In</button>
-    </form>
-    <div class="message" id="loginMessage"></div>
-  </section>
+  <label>Category</label>
+  <select id="category">
+   <option value="Accessories">Accessories</option>
+   <option value="Phones">Phones</option>
+   <option value="Recharge & Internet">Recharge & Internet</option>
+   <option value="Services">Services</option>
+  </select>
 
-  <main id="dashboard" class="hidden">
+  <label>Price ($)</label>
+  <input id="price" type="number" step="0.01" min="0"
+   placeholder="0.00">
 
-    <section class="panel">
-      <h2>Product Management</h2>
+  <label>Description</label>
+  <textarea id="description" rows="3"
+   placeholder="Product description"></textarea>
 
-      <form id="productForm">
-        <input type="hidden" id="productId">
+  <label>Product Image</label>
+  <input id="imageFile" type="file"
+   accept="image/png,image/jpeg,image/webp,image/gif">
 
-        <div class="grid">
-          <div>
-            <label>Product Name</label>
-            <input id="productName" required placeholder="Product name">
-          </div>
+  <img id="preview" alt="Product preview">
 
-          <div>
-            <label>Category</label>
-            <input id="productCategory" required placeholder="Phones / Accessories">
-          </div>
+  <label>Stock Quantity</label>
+  <input id="stock" type="number" min="0" value="1">
 
-          <div>
-            <label>Price ($)</label>
-            <input id="productPrice" type="number" min="0" step="0.01" required>
-          </div>
+  <label style="display:flex;gap:10px;align-items:center">
+   <input id="active" type="checkbox" checked
+    style="width:auto;margin:0">
+   Product Active
+  </label>
 
-          <div>
-            <label>Stock</label>
-            <input id="productStock" type="number" min="0" step="1" value="1" required>
-          </div>
-        </div>
+  <div id="message"></div>
 
-        <label>Description</label>
-        <textarea id="productDescription" rows="3" placeholder="Product description"></textarea>
+  <button id="saveBtn">SAVE PRODUCT</button>
+  <button class="secondary" id="clearBtn">CLEAR</button>
+ </div>
 
-        <label>Product Image</label>
-        <input id="productFile" type="file" accept="image/*">
-        <img id="imagePreview" alt="Image preview">
-        <input type="hidden" id="productImage">
+ <div class="panel">
+  <h2>Products</h2>
+  <input id="search" placeholder="Search products...">
+  <div id="products" class="products"></div>
+ </div>
 
-        <label>
-          <input id="productActive" type="checkbox" checked>
-          Active product (visible in store)
-        </label>
-
-        <br><br>
-        <button type="submit" id="saveProductBtn">Save Product</button>
-        <button type="button" id="cancelEditBtn" class="secondary">Clear Form</button>
-      </form>
-
-      <div class="message" id="productMessage"></div>
-    </section>
-
-    <section class="panel">
-      <div class="topbar">
-        <h2>Products</h2>
-        <button class="secondary" id="refreshProductsBtn">Refresh</button>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Image</th>
-              <th>Name</th>
-              <th>Category</th>
-              <th>Price</th>
-              <th>Stock</th>
-              <th>Status</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="productsTable">
-            <tr><td colspan="7">Loading...</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="panel">
-      <div class="topbar">
-        <h2>Customer Orders</h2>
-        <button class="secondary" id="refreshOrdersBtn">Refresh</button>
-      </div>
-      <div class="message" id="ordersMessage"></div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Customer</th>
-              <th>Phone</th>
-              <th>Total</th>
-              <th>Status</th>
-              <th>Details</th>
-            </tr>
-          </thead>
-          <tbody id="ordersTable">
-            <tr><td colspan="6">Loading orders...</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-  </main>
 </div>
+</main>
 
 <script>
-const SUPABASE_URL = "https://eikfleuiqbphgfewegar.supabase.co";
-const SUPABASE_KEY = "sb_publishable_EBP8StnlhiwOKzbDeJcJIg_y_g4eZ0R";
-const ADMIN_UID = "5b441ee9-39d1-42bb-b215-dd91feedcd77";
+const SUPABASE_URL =
+ "https://eikfleuiqbphgfewegar.supabase.co";
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const SUPABASE_KEY =
+ "sb_publishable_EBP8StnlhiwOKzbDeJcJIg_y_g4eZ0R";
+
+const BUCKET = "product-images";
+
+const db = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
 
 const $ = id => document.getElementById(id);
 
-let selectedImageFile = null;
-let previewObjectUrl = null;
+let products = [];
+let selectedFile = null;
+let oldImage = "";
 
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[char]);
+function message(text,color="#39ff88"){
+ $("message").textContent=text;
+ $("message").style.color=color;
 }
 
-function showDashboard(show) {
-  $("loginPanel").classList.toggle("hidden", show);
-  $("dashboard").classList.toggle("hidden", !show);
-  $("logoutBtn").classList.toggle("hidden", !show);
+function loginMessage(text,color="#ff7777"){
+ $("loginMessage").textContent=text;
+ $("loginMessage").style.color=color;
 }
 
-async function verifyAdmin() {
-  const {data:{user},error} = await db.auth.getUser();
+// AUTHENTICATION
+async function checkSession(){
+ const {data:{session}} = await db.auth.getSession();
 
-  if(error || !user || user.id !== ADMIN_UID) {
-    await db.auth.signOut();
-    showDashboard(false);
-    return false;
-  }
-
-  showDashboard(true);
-  await loadProducts();
-  await loadOrders();
-  return true;
+ if(session){
+  showDashboard();
+  loadProducts();
+ }
 }
 
-// LOGIN
-$("loginForm").addEventListener("submit", async e => {
-  e.preventDefault();
+function showDashboard(){
+ $("login").style.display="none";
+ $("dashboard").style.display="block";
+ $("logoutBtn").classList.remove("hidden");
+}
 
-  const email = $("email").value.trim();
-  const password = $("password").value;
+$("loginBtn").onclick = async ()=>{
+ const email=$("email").value.trim();
+ const password=$("password").value;
 
-  $("loginBtn").disabled = true;
-  $("loginMessage").textContent = "Signing in...";
+ if(!email || !password){
+  loginMessage("Enter email and password");
+  return;
+ }
 
-  const {error} = await db.auth.signInWithPassword({email,password});
+ $("loginBtn").disabled=true;
+ loginMessage("Logging in...","#d6ad62");
 
-  $("loginBtn").disabled = false;
+ const {error}=await db.auth.signInWithPassword({
+  email,password
+ });
 
-  if(error) {
-    $("loginMessage").textContent = "Login error: " + error.message;
-    return;
-  }
+ $("loginBtn").disabled=false;
 
-  const success = await verifyAdmin();
+ if(error){
+  loginMessage(error.message);
+  return;
+ }
 
-  if(success) {
-    $("loginMessage").textContent = "";
-  } else {
-    $("loginMessage").textContent = "Access denied. This account is not an administrator.";
-  }
-});
+ loginMessage("");
+ showDashboard();
+ loadProducts();
+};
 
-// LOGOUT
-$("logoutBtn").addEventListener("click", async () => {
-  await db.auth.signOut();
-  showDashboard(false);
-  $("loginMessage").textContent = "You have signed out.";
-});
+$("logoutBtn").onclick=async ()=>{
+ await db.auth.signOut();
+ location.reload();
+};
 
 // IMAGE PREVIEW
-$("productFile").addEventListener("change", () => {
-  const file = $("productFile").files[0] || null;
-  selectedImageFile = file;
+$("imageFile").onchange=()=>{
+ const file=$("imageFile").files[0];
+ if(!file)return;
 
-  if(previewObjectUrl) {
-    URL.revokeObjectURL(previewObjectUrl);
-    previewObjectUrl = null;
-  }
+ const allowed=["image/jpeg","image/png","image/webp","image/gif"];
 
-  if(!file) {
-    $("imagePreview").style.display = "none";
-    $("imagePreview").src = "";
-    return;
-  }
+ if(!allowed.includes(file.type)){
+  message("Please choose JPG, PNG, WEBP or GIF", "#ff7777");
+  $("imageFile").value="";
+  return;
+ }
 
-  if(!file.type.startsWith("image/")) {
-    $("productMessage").textContent = "Please choose an image file.";
-    $("productFile").value = "";
-    selectedImageFile = null;
-    $("imagePreview").style.display = "none";
-    return;
-  }
+ if(file.size>5*1024*1024){
+  message("Image must be smaller than 5MB", "#ff7777");
+  $("imageFile").value="";
+  return;
+ }
 
-  if(file.size > 5 * 1024 * 1024) {
-    $("productMessage").textContent = "Image must be smaller than 5 MB.";
-    $("productFile").value = "";
-    selectedImageFile = null;
-    $("imagePreview").style.display = "none";
-    return;
-  }
+ selectedFile=file;
 
-  previewObjectUrl = URL.createObjectURL(file);
-  $("imagePreview").src = previewObjectUrl;
-  $("imagePreview").style.display = "block";
-  $("productMessage").textContent = "Image selected successfully.";
-});
+ $("preview").src=URL.createObjectURL(file);
+ $("preview").style.display="block";
+ message("Image ready to upload");
+};
 
-// RESET FORM
-function resetProductForm() {
-  $("productForm").reset();
-  $("productId").value = "";
-  $("productImage").value = "";
-  $("productActive").checked = true;
-  $("productStock").value = 1;
-  $("saveProductBtn").textContent = "Save Product";
+// UPLOAD IMAGE TO SUPABASE STORAGE
+async function uploadImage(file){
+ const extension=file.name.split(".").pop().toLowerCase();
+ const fileName=
+  Date.now()+"-"+Math.random().toString(36).slice(2)+
+  "."+extension;
 
-  selectedImageFile = null;
-  $("productFile").value = "";
+ const {error}=await db.storage
+  .from(BUCKET)
+  .upload(fileName,file,{
+   cacheControl:"3600",
+   upsert:false,
+   contentType:file.type
+  });
 
-  if(previewObjectUrl) {
-    URL.revokeObjectURL(previewObjectUrl);
-    previewObjectUrl = null;
-  }
+ if(error)throw error;
 
-  $("imagePreview").src = "";
-  $("imagePreview").style.display = "none";
-  $("productMessage").textContent = "";
-}
+ const {data}=db.storage
+  .from(BUCKET)
+  .getPublicUrl(fileName);
 
-$("cancelEditBtn").addEventListener("click", resetProductForm);
-
-// EDIT PRODUCT
-function editProduct(product) {
-  $("productId").value = product.id;
-  $("productName").value = product.name || "";
-  $("productCategory").value = product.category || "";
-  $("productPrice").value = product.price ?? 0;
-  $("productDescription").value = product.description || "";
-  $("productImage").value = product.image_url || "";
-  $("productStock").value = product.stock ?? 0;
-  $("productActive").checked = !!product.is_active;
-
-  selectedImageFile = null;
-  $("productFile").value = "";
-
-  if(previewObjectUrl) {
-    URL.revokeObjectURL(previewObjectUrl);
-    previewObjectUrl = null;
-  }
-
-  if(product.image_url) {
-    $("imagePreview").src = product.image_url;
-    $("imagePreview").style.display = "block";
-  } else {
-    $("imagePreview").src = "";
-    $("imagePreview").style.display = "none";
-  }
-
-  $("saveProductBtn").textContent = "Update Product";
-  $("productMessage").textContent = "Editing: " + product.name;
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-// UPLOAD IMAGE
-async function uploadProductImage(file) {
-  const extension = file.name.includes(".")
-    ? file.name.split(".").pop().toLowerCase()
-    : "jpg";
-
-  const safeExtension = /^[a-z0-9]{1,8}$/.test(extension) ? extension : "jpg";
-  const filePath = "products/" + crypto.randomUUID() + "." + safeExtension;
-
-  const {data,error} = await db.storage
-    .from("products")
-    .upload(filePath,file,{
-      cacheControl:"3600",
-      upsert:false,
-      contentType:file.type
-    });
-
-  if(error) throw error;
-
-  const {data:publicData} = db.storage
-    .from("products")
-    .getPublicUrl(data.path);
-
-  return publicData.publicUrl;
+ return data.publicUrl;
 }
 
 // SAVE PRODUCT
-$("productForm").addEventListener("submit", async e => {
-  e.preventDefault();
+$("saveBtn").onclick=async ()=>{
+ const id=$("productId").value;
 
-  const id = $("productId").value;
-  const button = $("saveProductBtn");
-  const msg = $("productMessage");
+ const name=$("name").value.trim();
+ const price=Number($("price").value);
+ const stock=Number($("stock").value);
 
-  button.disabled = true;
-  msg.textContent = "Saving product...";
+ if(!name){
+  message("Enter product name","#ff7777");
+  return;
+ }
 
-  try {
-    let imageUrl = $("productImage").value.trim() || null;
+ if($("price").value==="" || !Number.isFinite(price) || price<0){
+  message("Enter a valid price","#ff7777");
+  return;
+ }
 
-    if(selectedImageFile) {
-      msg.textContent = "Uploading image...";
-      imageUrl = await uploadProductImage(selectedImageFile);
-    }
+ if(!Number.isInteger(stock) || stock<0){
+  message("Enter a valid stock quantity","#ff7777");
+  return;
+ }
 
-    const product = {
-      name:$("productName").value.trim(),
-      category:$("productCategory").value.trim(),
-      price:Number($("productPrice").value),
-      description:$("productDescription").value.trim(),
-      image_url:imageUrl,
-      stock:Number($("productStock").value),
-      is_active:$("productActive").checked
-    };
+ $("saveBtn").disabled=true;
+ message("Saving product...");
 
-    if(!product.name || !product.category ||
-       !Number.isFinite(product.price) || product.price < 0 ||
-       !Number.isInteger(product.stock) || product.stock < 0) {
-      throw new Error("Please check the product name, category, price and stock.");
-    }
+ try{
+  let imageUrl=oldImage;
 
-    let result;
-
-    if(id) {
-      result = await db.from("products").update(product).eq("id",id);
-    } else {
-      result = await db.from("products").insert(product);
-    }
-
-    if(result.error) throw result.error;
-
-    msg.textContent = id
-      ? "Product updated successfully."
-      : "Product added successfully.";
-
-    resetProductForm();
-    $("productMessage").textContent = id
-      ? "Product updated successfully."
-      : "Product added successfully.";
-
-    await loadProducts();
-
-  } catch(error) {
-    msg.textContent = "Error: " + error.message;
-  } finally {
-    button.disabled = false;
+  if(selectedFile){
+   message("Uploading image...");
+   imageUrl=await uploadImage(selectedFile);
   }
-});
+
+  const product={
+   name,
+   category:$("category").value,
+   price,
+   description:$("description").value.trim(),
+   image_url:imageUrl,
+   stock_quantity:stock,
+   is_active:$("active").checked,
+   updated_at:new Date().toISOString()
+  };
+
+  let result;
+
+  if(id){
+   result=await db.from("products")
+    .update(product)
+    .eq("id",id);
+  }else{
+   result=await db.from("products")
+    .insert([product]);
+  }
+
+  if(result.error)throw result.error;
+
+  message(id?"Product updated successfully!":"Product added successfully!");
+
+  clearForm();
+  await loadProducts();
+
+ }catch(error){
+  message(error.message,"#ff7777");
+ }finally{
+  $("saveBtn").disabled=false;
+ }
+};
 
 // LOAD PRODUCTS
-async function loadProducts() {
-  const table = $("productsTable");
-  table.innerHTML = "<tr><td colspan='7'>Loading...</td></tr>";
+async function loadProducts(){
+ $("products").innerHTML="<p>Loading products...</p>";
 
-  const {data,error} = await db.from("products")
-    .select("*")
-    .order("created_at",{ascending:false});
+ const {data,error}=await db
+  .from("products")
+  .select("*")
+  .order("created_at",{ascending:false});
 
-  if(error) {
-    table.innerHTML = "<tr><td colspan='7'>"+escapeHTML(error.message)+"</td></tr>";
-    return;
-  }
+ if(error){
+  $("products").innerHTML=
+   "<p style='color:#ff7777'>"+error.message+"</p>";
+  return;
+ }
 
-  if(!data || !data.length) {
-    table.innerHTML = "<tr><td colspan='7'>No products found.</td></tr>";
-    return;
-  }
-
-  table.innerHTML = data.map(p => `
-    <tr>
-      <td>
-        ${p.image_url
-          ? `<img class="product-img" src="${escapeHTML(p.image_url)}" alt="">`
-          : "No image"}
-      </td>
-      <td>${escapeHTML(p.name)}</td>
-      <td>${escapeHTML(p.category)}</td>
-      <td>$${Number(p.price).toFixed(2)}</td>
-      <td>${Number(p.stock)}</td>
-      <td>${p.is_active ? "Active" : "Hidden"}</td>
-      <td>
-        <button class="secondary" data-edit="${escapeHTML(p.id)}">Edit</button>
-        <button class="danger" data-delete="${escapeHTML(p.id)}">Delete</button>
-      </td>
-    </tr>
-  `).join("");
-
-  table.querySelectorAll("[data-edit]").forEach(button => {
-    button.addEventListener("click", () => {
-      const product = data.find(p => p.id === button.dataset.edit);
-      if(product) editProduct(product);
-    });
-  });
-
-  table.querySelectorAll("[data-delete]").forEach(button => {
-    button.addEventListener("click", () => deleteProduct(button.dataset.delete));
-  });
+ products=data||[];
+ renderProducts();
 }
+
+// DISPLAY PRODUCTS
+function renderProducts(){
+ const search=$("search").value.toLowerCase();
+
+ const filtered=products.filter(p=>
+  (p.name||"").toLowerCase().includes(search) ||
+  (p.category||"").toLowerCase().includes(search)
+ );
+
+ if(!filtered.length){
+  $("products").innerHTML="<p>No products found.</p>";
+  return;
+ }
+
+ $("products").innerHTML=filtered.map(p=>`
+  <div class="product">
+   ${p.image_url
+    ? `<img src="${escapeHTML(p.image_url)}" alt="${escapeHTML(p.name)}">`
+    : `<div style="height:180px;display:grid;place-items:center;color:#777">NO IMAGE</div>`
+   }
+   <div class="product-info">
+    <h3>${escapeHTML(p.name)}</h3>
+    <div class="price">$${Number(p.price||0).toFixed(2)}</div>
+    <p style="color:#999">${escapeHTML(p.category||"")}</p>
+    <p style="color:#999">Stock: ${Number(p.stock_quantity||0)}</p>
+    <p class="status">${p.is_active?"ACTIVE":"HIDDEN"}</p>
+    <button onclick="editProduct('${p.id}')">EDIT</button>
+    <button class="danger" onclick="deleteProduct('${p.id}')">DELETE</button>
+   </div>
+  </div>
+ `).join("");
+}
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+// EDIT PRODUCT
+window.editProduct=(id)=>{
+ const p=products.find(x=>String(x.id)===String(id));
+ if(!p)return;
+
+ $("productId").value=p.id;
+ $("name").value=p.name||"";
+ $("category").value=p.category||"Accessories";
+ $("price").value=p.price??"";
+ $("description").value=p.description||"";
+ $("stock").value=p.stock_quantity??0;
+ $("active").checked=p.is_active!==false;
+
+ oldImage=p.image_url||"";
+ selectedFile=null;
+ $("imageFile").value="";
+
+ if(oldImage){
+  $("preview").src=oldImage;
+  $("preview").style.display="block";
+ }else{
+  $("preview").style.display="none";
+ }
+
+ $("saveBtn").textContent="UPDATE PRODUCT";
+ window.scrollTo({top:0,behavior:"smooth"});
+};
 
 // DELETE PRODUCT
-async function deleteProduct(id) {
-  if(!confirm("Are you sure you want to delete this product?")) return;
+window.deleteProduct=async (id)=>{
+ if(!confirm("Are you sure you want to delete this product?"))return;
 
-  const {error} = await db.from("products").delete().eq("id",id);
+ const {error}=await db.from("products")
+  .delete().eq("id",id);
 
-  if(error) {
-    alert("Could not delete product: " + error.message);
-    return;
-  }
+ if(error){
+  alert(error.message);
+  return;
+ }
 
-  await loadProducts();
+ await loadProducts();
+};
+
+// CLEAR FORM
+function clearForm(){
+ $("productId").value="";
+ $("name").value="";
+ $("price").value="";
+ $("description").value="";
+ $("stock").value=1;
+ $("active").checked=true;
+ $("imageFile").value="";
+ $("preview").style.display="none";
+ $("saveBtn").textContent="SAVE PRODUCT";
+ selectedFile=null;
+ oldImage="";
 }
 
-// LOAD ORDERS
-async function loadOrders() {
-  const table = $("ordersTable");
-  const msg = $("ordersMessage");
+$("clearBtn").onclick=clearForm;
+$("search").oninput=renderProducts;
 
-  table.innerHTML = "<tr><td colspan='6'>Loading orders...</td></tr>";
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==="SIGNED_OUT"){
+  location.reload();
+ }
+});
 
-  const {data,error} = await db.from("orders")
-    .select("*")
-    .order("created_at",{ascending:false});
-
-  if(error) {
-    table.innerHTML = "<tr><td colspan='6'>"+escapeHTML(error.message)+"</td></tr>";
-    return;
-  }
-
-  msg.textContent = data.length + " orders found.";
-
-  if(!data.length) {
-    table.innerHTML = "<tr><td colspan='6'>No orders received yet.</td></tr>";
-    return;
-  }
-
-  table.innerHTML = data.map(o => `
-    <tr>
-      <td>${escapeHTML(new Date(o.created_at).toLocaleString())}</td>
-      <td>${escapeHTML(o.customer_name)}</td>
-      <td>${escapeHTML(o.phone)}</td>
-      <td>$${Number(o.total).toFixed(2)}</td>
-      <td>
-        <select data-status="${escapeHTML(o.id)}">
-          <option value="pending" ${o.status==="pending"?"selected":""}>Pending</option>
-          <option value="confirmed" ${o.status==="confirmed"?"selected":""}>Confirmed</option>
-          <option value="delivered" ${o.status==="delivered"?"selected":""}>Delivered</option>
-          <option value="cancelled" ${o.status==="cancelled"?"selected":""}>Cancelled</option>
-        </select>
-      </td>
-      <td>
-        <button class="secondary" data-details="${escapeHTML(o.id)}">Details</button>
-      </td>
-    </tr>
-    <tr id="details-${escapeHTML(o.id)}" class="hidden">
-      <td colspan="6">
-        <strong>Address:</strong> ${escapeHTML(o.address)}<br>
-        <strong>Notes:</strong> ${escapeHTML(o.notes)}
-        <div class="order-items" id="items-${escapeHTML(o.id)}"></div>
-      </td>
-    </tr>
-  `).join("");
-
-  table.querySelectorAll("[data-status]").forEach(select => {
-    select.addEventListener("change", () => {
-      updateOrderStatus(select.dataset.status,select.value);
-    });
-  });
-
-  table.querySelectorAll("[data-details]").forEach(button => {
-    button.addEventListener("click", () => {
-      showOrderDetails(button.dataset.details);
-    });
-  });
-}
-
-// ORDER DETAILS
-async function showOrderDetails(orderId) {
-  const row = $("details-" + orderId);
-  const itemsBox = $("items-" + orderId);
-
-  row.classList.toggle("hidden");
-
-  if(row.classList.contains("hidden")) return;
-
-  itemsBox.textContent = "Loading order items...";
-
-  const {data,error} = await db.from("order_items")
-    .select("*")
-    .eq("order_id",orderId);
-
-  if(error) {
-    itemsBox.textContent = "Could not load items: " + error.message;
-    return;
-  }
-
-  if(!data.length) {
-    itemsBox.textContent = "No order items found.";
-    return;
-  }
-
-  itemsBox.innerHTML = "<strong>Items:</strong><br>" + data.map(item =>
-    `${escapeHTML(item.product_name)} — Qty: ${Number(item.quantity)} — $${Number(item.unit_price).toFixed(2)}`
-  ).join("<br>");
-}
-
-// UPDATE ORDER STATUS
-async function updateOrderStatus(id,status) {
-  const {error} = await db.from("orders")
-    .update({status})
-    .eq("id",id);
-
-  if(error) {
-    alert("Could not update order: " + error.message);
-    await loadOrders();
-    return;
-  }
-
-  $("ordersMessage").textContent = "Order status updated.";
-}
-
-// REFRESH BUTTONS
-$("refreshProductsBtn").addEventListener("click",loadProducts);
-$("refreshOrdersBtn").addEventListener("click",loadOrders);
-
-// CHECK EXISTING SESSION
-(async function init() {
-  const {data:{session}} = await db.auth.getSession();
-
-  if(session) {
-    await verifyAdmin();
-  } else {
-    showDashboard(false);
-  }
-})();
+checkSession();
 </script>
+
 </body>
 </html>
