@@ -780,16 +780,26 @@ function closeCart() {
   document.getElementById("overlay").classList.remove("show");
 }
 
+ p.id === item.id);
+    if (!product) return;
 function checkout() {
   if (!cart.length) {
     alert("Your shopping bag is empty.");
     return;
   }
 
-  if (!/^\d{10,15}$/.test(WHATSAPP_NUMBER)) {
-    alert("WhatsApp number is not configured yet. We will set it up together.");
+  const choice = prompt(
+    "Choose WhatsApp number:\n\n1 - WhatsApp 1\n2 - WhatsApp 2\n\nEnter 1 or 2:"
+  );
+
+  if (choice !== "1" && choice !== "2") {
+    alert("Please choose 1 or 2.");
     return;
   }
+
+  const selectedNumber = choice === "1"
+    ? "96176378755"
+    : "96170664946";
 
   let message = "Hello VELORA! I would like to place an order:\n\n";
   let total = 0;
@@ -803,6 +813,14 @@ function checkout() {
 
     message += `${product.name} × ${item.quantity} — $${subtotal.toFixed(2)}\n`;
   });
+
+  message += `\nTotal: $${total.toFixed(2)}\n\nPlease confirm my order.`;
+
+  window.open(
+    "https://wa.me/" + selectedNumber + "?text=" + encodeURIComponent(message),
+    "_blank"
+  );
+}
 
   message += `\nTotal: $${total.toFixed(2)}\n\nPlease confirm my order.`;
 
