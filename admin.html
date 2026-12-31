@@ -94,9 +94,13 @@ th,td{text-align:left;padding:12px;border-bottom:1px solid #333;font-size:13px;v
       <label>Description</label>
       <textarea id="productDescription" rows="3"></textarea>
 
-      <label>Image URL</label>
-      <input id="productImage" type="url" placeholder="https://...">
+     <label>Product Image</label>
+<input id="productFile" type="file" accept="image/*">
 
+<img id="imagePreview" alt="Image preview"
+style="display:none;max-width:180px;border-radius:10px;margin:10px 0">
+
+<input type="hidden" id="productImage">
       <label>Stock quantity</label>
       <input id="productStock" type="number" min="0" value="1">
 
